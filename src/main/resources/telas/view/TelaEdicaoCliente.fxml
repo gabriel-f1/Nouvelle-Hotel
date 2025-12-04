@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="crud_cliente.ClientEditController"
+            prefWidth="950" prefHeight="650"  
+            stylesheets="@/css/main.css">
+    
+    <!-- TOPO - Cabeçalho com cor do sistema -->
+    <top>
+        <VBox styleClass="formulario-header">
+            <Label text="Edição de Cliente" styleClass="formulario-titulo" />
+        </VBox>
+    </top>
+    
+    <!-- CENTRO - Formulário simplificado -->
+    <center>
+        <VBox styleClass="formulario-container" spacing="10">
+            <HBox styleClass="formulario-toolbar" spacing="10">
+                <Button onAction="#atualizarCliente" styleClass="btn-sistema">
+                    <graphic>
+                        <FontIcon iconLiteral="fas-save"/>
+                    </graphic>
+                    Salvar Alterações
+                </Button>
+                <Button onAction="#limparCampos" styleClass="btn-sistema">
+                    <graphic>
+                        <FontIcon iconLiteral="fas-undo"/>
+                    </graphic>
+                    Restaurar Dados
+                </Button>
+                <Button onAction="#voltarParaLista" styleClass="btn-sistema">
+                    <graphic>
+                        <FontIcon iconLiteral="fas-arrow-left"/>
+                    </graphic>
+                    Voltar para Lista
+                </Button>
+            </HBox>
+            <!-- Corpo do formulário -->
+            <VBox styleClass="formulario-body" spacing="10">
+                <!-- Linha 1: Nome e CPF -->
+                <HBox spacing="15" alignment="CENTER_LEFT">
+                    <VBox spacing="3" prefWidth="450">
+                        <Label text="Nome Completo:" styleClass="form-label"/>
+                        <TextField fx:id="txtNome" promptText="Nome completo" styleClass="form-field"/>
+                    </VBox>
+                    
+                    <VBox spacing="3" prefWidth="250">
+                        <Label text="CPF:" styleClass="form-label"/>
+                        <TextField fx:id="txtCpf" promptText="000.000.000-00" styleClass="form-field"/>
+                    </VBox>
+                </HBox>
+                
+                <!-- Linha 2: RG e Data Nascimento -->
+                <HBox spacing="15" alignment="CENTER_LEFT">
+                    <VBox spacing="3" prefWidth="200">
+                        <Label text="RG:" styleClass="form-label"/>
+                        <TextField fx:id="txtRg" promptText="RG" styleClass="form-field"/>
+                    </VBox>
+                    
+                    <VBox spacing="3" prefWidth="200">
+                        <Label text="Data de Nascimento:" styleClass="form-label"/>
+                        <DatePicker fx:id="dateDataNascimento" styleClass="form-field"/>
+                    </VBox>
+                    
+                    <VBox spacing="3" prefWidth="200">
+                        <Label text="Gênero:" styleClass="form-label"/>
+                        <ComboBox fx:id="comboGenero" promptText="Selecione" styleClass="form-field"/>
+                    </VBox>
+                </HBox>
+                
+                <!-- Linha 3: Email e Telefone -->
+                <HBox spacing="15" alignment="CENTER_LEFT">
+                    <VBox spacing="3" prefWidth="400">
+                        <Label text="Email:" styleClass="form-label"/>
+                        <TextField fx:id="txtEmail" promptText="email@exemplo.com" styleClass="form-field"/>
+                    </VBox>
+                    
+                    <VBox spacing="3" prefWidth="250">
+                        <Label text="Telefone:" styleClass="form-label"/>
+                        <TextField fx:id="txtTelefone" promptText="(00) 00000-0000" styleClass="form-field"/>
+                    </VBox>
+                </HBox>
+                
+                <!-- Linha 4: Endereço -->
+                <HBox spacing="15" alignment="CENTER_LEFT">
+                    <VBox spacing="3" HBox.hgrow="ALWAYS">
+                        <Label text="Endereço:" styleClass="form-label"/>
+                        <TextField fx:id="txtEndereco" promptText="Endereço completo" styleClass="form-field"/>
+                    </VBox>
+                </HBox>
+                
+                <!-- Linha 5: Cidade, Estado e CEP -->
+                <HBox spacing="15" alignment="CENTER_LEFT">
+                    <VBox spacing="3" prefWidth="300">
+                        <Label text="Cidade:" styleClass="form-label"/>
+                        <TextField fx:id="txtCidade" promptText="Cidade" styleClass="form-field"/>
+                    </VBox>
+                    
+                    <VBox spacing="3" prefWidth="100">
+                        <Label text="Estado:" styleClass="form-label"/>
+                        <ComboBox fx:id="comboEstado" promptText="UF" styleClass="form-field"/>
+                    </VBox>
+                    
+                    <VBox spacing="3" prefWidth="200">
+                        <Label text="CEP:" styleClass="form-label"/>
+                        <TextField fx:id="txtCep" promptText="00000-000" styleClass="form-field"/>
+                    </VBox>
+                </HBox>
+                
+                <!-- Linha 6: Observações -->
+                <VBox spacing="3">
+                    <Label text="Observações:" styleClass="form-label"/>
+                    <TextArea fx:id="txtObservacoes" promptText="Observações sobre o cliente..." 
+                             wrapText="true" prefRowCount="3"/>
+                </VBox>
+                
+                <!-- Botões de ação -->
+            </VBox>
+            
+            <padding>
+                <Insets top="15" right="20" bottom="15" left="20"/>
+            </padding>
+        </VBox>
+    </center>
+</BorderPane>

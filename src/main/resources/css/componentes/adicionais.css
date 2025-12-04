@@ -1,0 +1,282 @@
+.table-view {
+    -fx-background-color: #FFFFFF;
+    -fx-text-fill: #212121;
+    -fx-border-color: #EEEEEE;
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.05), 6, 0, 0, 2);
+}
+
+.table-view .column-header {
+    -fx-background-color: #FAFAFA;
+    -fx-text-fill: #424242;
+    -fx-font-weight: 600;
+    -fx-border-color: #EEEEEE;
+    -fx-border-width: 0 0 1 0;
+    -fx-padding: 12 10;
+}
+
+.table-view .column-header-background {
+    -fx-background-radius: 8 8 0 0;
+}
+
+.table-row-cell {
+    -fx-background-color: #FFFFFF;
+    -fx-text-fill: #212121;
+    -fx-border-color: transparent;
+    -fx-padding: 10 5;
+}
+
+.table-row-cell:odd {
+    -fx-background-color: #FAFAFA;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: #F5F5F5;
+    -fx-text-fill: #212121;
+}
+
+.table-row-cell:hover {
+    -fx-background-color: #F5F5F5;
+}
+
+.combo-box {
+    -fx-background-color: #FFFFFF;
+    -fx-text-fill: #212121;
+    -fx-border-color: #E0E0E0;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.02), 4, 0, 0, 1);
+    -fx-padding: 2;
+}
+
+.combo-box .list-cell {
+    -fx-background-color: #FFFFFF;
+    -fx-text-fill: #212121;
+    -fx-padding: 8 12;
+}
+
+.combo-box .list-view {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #E0E0E0;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 8, 0, 0, 2);
+    -fx-padding: 8 0;
+}
+
+.combo-box .list-cell:hover {
+    -fx-background-color: #F5F5F5;
+}
+
+.combo-box .arrow {
+    -fx-background-color: #757575;
+}
+
+/* Cards para informações */
+.card {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 12;
+    -fx-border-color: #EEEEEE;
+    -fx-border-radius: 12;
+    -fx-border-width: 1;
+    -fx-padding: 20;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.06), 10, 0, 0, 3);
+}
+
+.card-titulo {
+    -fx-font-size: 16px;
+    -fx-font-weight: 600;
+    -fx-text-fill: #212121;
+    -fx-padding: 0 0 12 0;
+}
+
+/* Separadores e divisórias */
+.separator {
+    -fx-background-color: #EEEEEE;
+    -fx-padding: 0 0 1 0;
+}
+
+/* Rótulos com fundo colorido para destaque */
+.label-destaque {
+    -fx-background-color: #F5F5F5;
+    -fx-text-fill: #212121;
+    -fx-padding: 8 16;
+    -fx-background-radius: 20;
+    -fx-font-weight: 600;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.05), 4, 0, 0, 1);
+}
+
+/* Painéis secundários */
+.painel-secundario {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #EEEEEE;
+    -fx-border-width: 1;
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+    -fx-padding: 20;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.04), 8, 0, 0, 2);
+}
+
+/* Estilo para a dashboard */
+VBox > HBox > VBox {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #EEEEEE;
+    -fx-border-width: 1;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-padding: 20;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.04), 6, 0, 0, 2);
+}
+
+VBox > HBox > VBox > Label {
+    -fx-text-fill: #212121;
+}
+
+VBox > HBox > VBox > Label:first-child {
+    -fx-font-size: 14px;
+    -fx-text-fill: #757575;
+}
+
+VBox > HBox > VBox > Label:last-child {
+    -fx-font-size: 24px;
+    -fx-font-weight: 600;
+    -fx-text-fill: #212121;
+}
+
+/* Ajustes para garantir que todos os textos sejam visíveis */
+Label {
+    -fx-text-fill: #212121;
+}
+
+/* Ajuste para Spinner */
+.spinner {
+    -fx-border-color: #E0E0E0;
+    -fx-background-color: #FFFFFF;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.02), 4, 0, 0, 1);
+}
+
+.spinner .text-field {
+    -fx-background-color: #FFFFFF;
+    -fx-effect: none;
+}
+
+.spinner .increment-arrow-button,
+.spinner .decrement-arrow-button {
+    -fx-background-color: #FAFAFA;
+    -fx-border-color: #E0E0E0;
+}
+
+.spinner .increment-arrow-button:hover,
+.spinner .decrement-arrow-button:hover {
+    -fx-background-color: #F5F5F5;
+}
+
+/* Ajuste para DatePicker */
+.date-picker {
+    -fx-border-color: #E0E0E0;
+    -fx-background-color: #FFFFFF;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.02), 4, 0, 0, 1);
+}
+
+.date-picker .text-field {
+    -fx-background-color: #FFFFFF;
+    -fx-effect: none;
+}
+
+.date-picker .arrow-button {
+    -fx-background-color: #FAFAFA;
+    -fx-border-color: #E0E0E0;
+    -fx-border-radius: 0 6 6 0;
+}
+
+.date-picker .arrow-button:hover {
+    -fx-background-color: #F5F5F5;
+}
+
+/* Ajuste para TextArea */
+.text-area {
+    -fx-border-color: #E0E0E0;
+    -fx-background-color: #FFFFFF;
+    -fx-text-fill: #212121;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.02), 4, 0, 0, 1);
+    -fx-padding: 12;
+}
+
+.text-area .content {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 6;
+}
+
+.text-area:focused {
+    -fx-border-color: #BDBDBD;
+    -fx-border-width: 1.5;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.05), 6, 0, 0, 2);
+}
+
+/* Efeitos de transição para interações suaves */
+* {
+    -fx-transition: all 0.2s ease;
+}
+
+/* Melhorias de responsividade */
+@media (max-width: 1024px) {
+    .area-padrao {
+        -fx-pref-width: 200px;
+    }
+    
+    .cabecalho {
+        -fx-padding: 15;
+    }
+    
+    .button, .button02 {
+        -fx-padding: 10 16;
+        -fx-font-size: 13px;
+    }
+}
+
+@media (max-width: 768px) {
+    .area-padrao {
+        -fx-pref-width: 180px;
+    }
+    
+    .label.titulo-principal {
+        -fx-font-size: 18px;
+    }
+    
+    .card {
+        -fx-padding: 15;
+    }
+}
+
+/* Adicione estas regras à seção TableView do seu CSS */
+
+.table-row-cell:selected .text {
+    -fx-fill: #212121; /* Cor escura para texto em células selecionadas */
+}
+
+.table-row-cell:selected {
+    -fx-background-color: #E3F2FD; /* Cor de fundo mais clara para itens selecionados */
+    -fx-text-fill: #212121; /* Garante que o texto seja escuro */
+}
+
+.table-row-cell:selected .table-cell {
+    -fx-text-fill: #212121; /* Força texto escuro em células selecionadas */
+}
+
+/* Garantir que as células tenham cor de texto adequada em todos os estados */
+.table-cell {
+    -fx-text-fill: #212121;
+}
+
+/* Para células com conteúdo customizado (como Labels) */
+.table-row-cell:selected .label {
+    -fx-text-fill: #212121;
+}

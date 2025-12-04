@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+
+<AnchorPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="tela_main_controller.MainLayoutController"
+            stylesheets="@/css/main.css"
+            prefWidth="1200" prefHeight="800">
+
+    <children>
+        <HBox spacing="0"
+              AnchorPane.topAnchor="0.0"
+              AnchorPane.bottomAnchor="0.0"
+              AnchorPane.leftAnchor="0.0"
+              AnchorPane.rightAnchor="0.0">
+
+            <!-- MENU LATERAL -->
+            <VBox styleClass="menu-lateral"
+                  prefWidth="200" minWidth="200" maxWidth="200"
+                  VBox.vgrow="ALWAYS"
+                  spacing="0">
+
+                <!-- Logo -->
+                <StackPane styleClass="logo-container" prefHeight="100">
+                    <ImageView fitHeight="200" fitWidth="200" preserveRatio="true" smooth="true">
+                        <image>
+                            <Image url="@/imagens/delta1.png"/>
+                        </image>
+                    </ImageView>
+                </StackPane>
+
+                <!-- Botões do menu -->
+                <VBox styleClass="menu-botoes-container" spacing="10" VBox.vgrow="ALWAYS">
+                    <Button text="Início" styleClass="menu-button" onAction="#abrirBoasVindas" maxWidth="Infinity">
+                        <graphic>
+                            <FontIcon iconLiteral="fas-home" styleClass="menu-icon"/>
+                        </graphic>
+                    </Button>
+
+                    <!-- ADICIONE fx:id AQUI -->
+                    <Button fx:id="btnDashboard" text="Dashboard" styleClass="menu-button" onAction="#abrirDashboard" maxWidth="Infinity">
+                        <graphic>
+                            <FontIcon iconLiteral="fas-chart-bar" styleClass="menu-icon"/>
+                        </graphic>
+                    </Button>
+
+                    <!-- ADICIONE fx:id AQUI -->
+                    <Button fx:id="btnClientes" text="Clientes" styleClass="menu-button" onAction="#abrirListaClientes" maxWidth="Infinity">
+                        <graphic>
+                            <FontIcon iconLiteral="fas-users" styleClass="menu-icon"/>
+                        </graphic>
+                    </Button>
+
+                    <!-- ADICIONE fx:id AQUI -->
+                    <Button fx:id="btnQuartos" text="Quartos" styleClass="menu-button" onAction="#abrirListaQuartos" maxWidth="Infinity">
+                        <graphic>
+                            <FontIcon iconLiteral="fas-bed" styleClass="menu-icon"/>
+                        </graphic>
+                    </Button>
+                    <Button fx:id="btnUsuarios" text="Usuários" styleClass="menu-button" onAction="#abrirListaUsuarios" maxWidth="Infinity">
+                        <graphic>
+                            <FontIcon iconLiteral="fas-user-cog" styleClass="menu-icon"/>
+                        </graphic>
+                    </Button>
+
+                    <!-- Espaço flexível para empurrar o botão sair para baixo -->
+                    <Region VBox.vgrow="ALWAYS" />
+                </VBox>
+
+                <!-- Botão Sair fixo na base -->
+                <VBox styleClass="sair-container" prefHeight="80">
+                    <Button text="Sair" styleClass="sair-button" onAction="#sair" maxWidth="Infinity">
+                        <graphic>
+                            <FontIcon iconLiteral="fas-sign-out-alt" styleClass="sair-icon"/>
+                        </graphic>
+                    </Button>
+                </VBox>
+            </VBox>
+
+            <!-- ÁREA DE CONTEÚDO -->
+            <VBox spacing="0" VBox.vgrow="ALWAYS" HBox.hgrow="ALWAYS" 
+                  minWidth="1000" minHeight="700">
+
+                <!-- Cabeçalho -->
+                <HBox styleClass="top-bar" prefHeight="70" maxWidth="1.7976931348623157E308">
+                    <Label text="Nouvelle Hotel - Sistema de Gestão" styleClass="titulo-sistema"/>
+                    
+                    <Region HBox.hgrow="ALWAYS"/>
+                    
+                    <!-- Relógio -->
+                    <Label fx:id="labelRelogio" styleClass="relogio" text="00 March, 00:00"/>
+                    
+                    <Region HBox.hgrow="ALWAYS"/>
+                    
+                    <!-- Usuário -->
+
+                    <HBox styleClass="usuario-container" spacing="15" alignment="CENTER_RIGHT">
+                        <ImageView fitWidth="40" fitHeight="40" styleClass="user-avatar">
+                            <image>
+                                <Image url="@/imagens/userdelta.png"/>
+                            </image>
+                        </ImageView>
+                        <Label fx:id="labelUsuarioLogado" styleClass="label-usuario" text="Usuário"/>
+                    </HBox>
+                </HBox>
+
+                <!-- Área de conteúdo dinâmico -->
+                <StackPane fx:id="painelConteudo" styleClass="conteudo-pane" 
+                          VBox.vgrow="ALWAYS" HBox.hgrow="ALWAYS"
+                          minWidth="1000" minHeight="630"/>
+            </VBox>
+        </HBox>
+    </children>
+</AnchorPane>

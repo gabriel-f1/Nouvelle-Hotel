@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<AnchorPane xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="crud_quarto.QuartoCreateController"
+            prefWidth="600" prefHeight="500" stylesheets="@/css/main.css">
+    
+    <VBox styleClass="form-container" layoutX="20" layoutY="20">
+        <children>
+            <Label text="Cadastro de Quarto" styleClass="form-title" />
+
+            <HBox styleClass="form-row">
+                <Label text="Número:" styleClass="form-label" />
+                <TextField fx:id="txtNumero" promptText="Ex: 101, 205" styleClass="form-field" />
+            </HBox>
+
+            <HBox styleClass="form-row">
+                <Label text="Tipo:" styleClass="form-label" />
+                <ComboBox fx:id="comboTipo" promptText="Selecione o tipo" prefWidth="200" styleClass="form-field"/>
+            </HBox>
+
+            <HBox styleClass="form-row">
+                <Label text="Status:" styleClass="form-label" />
+                <ComboBox fx:id="comboStatus" promptText="Selecione status" prefWidth="150" styleClass="form-field"/>
+            </HBox>
+
+            <HBox styleClass="form-row">
+                <Label text="Preço por Dia:" styleClass="form-label" />
+                <TextField fx:id="txtPrecoDiaria" promptText="R$ 0,00" styleClass="form-field" />
+            </HBox>
+
+            <VBox styleClass="form-textarea-container">
+                <Label text="Observações:" styleClass="form-label" />
+                <TextArea fx:id="txtObservacoes" prefRowCount="3" styleClass="form-field" />
+            </VBox>
+
+            <HBox styleClass="form-button-container">
+                <Button text="Salvar" onAction="#salvarQuarto" styleClass="button02"/>
+                <Button text="Limpar" onAction="#limparCampos" styleClass="button02"/>
+            </HBox>
+        </children>
+
+        <padding>
+            <Insets top="15" right="15" bottom="15" left="15" />
+        </padding>
+    </VBox>
+</AnchorPane>

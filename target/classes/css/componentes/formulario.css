@@ -1,0 +1,370 @@
+.text-field {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #E0E0E0;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-padding: 12;
+    -fx-text-fill: #212121;
+    -fx-prompt-text-fill: #9E9E9E;
+    -fx-font-size: 14px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.02), 4, 0, 0, 1);
+}
+
+.text-field:focused {
+    -fx-border-color: #BDBDBD;
+    -fx-border-width: 1.5;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.05), 6, 0, 0, 2);
+}
+
+/* ========================================== FORMULÁRIOS PADRONIZADOS ==================================================================== */
+.form-container {
+    -fx-spacing: 15;
+    -fx-alignment: TOP_LEFT;
+    -fx-pref-width: 560;
+}
+
+.form-title {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+.form-row {
+    -fx-spacing: 15;
+    -fx-alignment: CENTER_LEFT;
+}
+
+.form-label {
+    -fx-font-size: 14px;
+    -fx-pref-width: 120;
+}
+
+.form-label-wide {
+    -fx-font-size: 14px;
+    -fx-pref-width: 150;
+}
+
+.form-field {
+    -fx-font-size: 14px;
+}
+
+.form-textarea-container {
+    -fx-spacing: 10;
+    -fx-alignment: CENTER_LEFT;
+}
+
+.form-button-container {
+    -fx-spacing: 15;
+    -fx-alignment: CENTER;
+}
+
+/* Ajustes específicos para campos de formulário */
+.form-field .text-field,
+.form-field .combo-box,
+.form-field .date-picker {
+    -fx-font-size: 14px;
+}
+
+/* Tabela completamente centralizada */
+.centralized-table {
+    -fx-background-color: white;
+    -fx-border-color: #ddd;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 6, 0, 0, 2);
+    -fx-alignment: center;
+}
+
+/* Forçar centralização da tabela e colunas */
+.centralized-table .table-column {
+    -fx-alignment: center;
+}
+
+.centralized-table .table-cell {
+    -fx-alignment: center;
+    -fx-padding: 8px 5px;
+    -fx-border-width: 0;
+    -fx-font-size: 13px;
+    -fx-text-fill: #2c3e50; /* Cor padrão do texto */
+}
+
+/* CORREÇÃO CRÍTICA: Texto branco quando selecionado */
+.centralized-table .table-row-cell:selected .table-cell {
+    -fx-text-fill: white !important;
+}
+
+.centralized-table .table-row-cell:selected {
+    -fx-background-color: #3498db;
+    -fx-text-fill: white;
+}
+
+.centralized-table .table-row-cell:selected .text {
+    -fx-fill: white !important;
+}
+
+/* Garantir que todas as células tenham texto branco quando selecionadas */
+.centralized-table .table-row-cell:filled:selected {
+    -fx-background-color: #3498db;
+    -fx-text-fill: white;
+}
+
+.centralized-table .table-row-cell:filled:selected .table-cell {
+    -fx-text-fill: white;
+}
+
+.centralized-table .table-row-cell:filled:selected .text {
+    -fx-fill: white;
+}
+
+/* Cabeçalhos das colunas */
+.centralized-table .column-header {
+    -fx-alignment: center;
+    -fx-font-weight: bold;
+    -fx-background-color: linear-gradient(to bottom, #34495e, #2c3e50);
+    -fx-text-fill: white;
+
+    -fx-padding: 10px 5px;
+}
+
+.centralized-table .column-header-background {
+    -fx-background-color: transparent;
+}
+
+.centralized-table .column-header .label {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+/* Linhas alternadas */
+.centralized-table .table-row-cell:even {
+    -fx-background-color: #f8f9fa;
+}
+
+.centralized-table .table-row-cell:odd {
+    -fx-background-color: #ffffff;
+}
+
+.centralized-table .table-row-cell:filled:hover {
+    -fx-background-color: #ecf0f1;
+}
+
+.centralized-table .table-row-cell:filled:selected:hover {
+    -fx-background-color: #ffffffce;
+}
+
+/* Container para centralizar a tabela horizontalmente */
+.tabela-container {
+    -fx-alignment: center;
+    -fx-padding: 20px;
+}
+
+/* VBox principal para garantir centralização */
+.vbox-principal {
+    -fx-alignment: top-center;
+    -fx-spacing: 15px;
+    -fx-padding: 20px;
+}
+
+/* ===== ESTILOS PARA LAYOUT INTEGRADO ===== */
+
+/* Container que engloba botões e tabela */
+.container-integrado {
+    -fx-background-color: white;
+    -fx-border-color: #ddd;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 6, 0, 0, 2);
+    -fx-max-width: 750px;
+    -fx-alignment: center;
+}
+
+/* Barra de ferramentas integrada */
+.toolbar-integrada {
+    -fx-background-color: #f8f9fa;
+    -fx-border-color: #e0e0e0;
+    -fx-border-width: 0 0 1px 0;
+    -fx-background-radius: 8px 8px 0 0;
+    -fx-border-radius: 8px 8px 0 0;
+}
+
+/* Tabela integrada (sem borda superior para ficar colada) */
+.tabela-integrada {
+    -fx-border-color: #e0e0e0;
+    -fx-border-width: 0 1px 1px 1px;
+    -fx-border-radius: 0 0 8px 8px;
+    -fx-background-radius: 0 0 8px 8px;
+}
+
+/* Ajuste fino para os botões na toolbar integrada */
+.toolbar-integrada .icon-button {
+    -fx-padding: 6px 10px;
+    -fx-font-size: 11px;
+}
+
+/* Efeito de hover suave na toolbar */
+.toolbar-integrada:hover {
+    -fx-background-color: #f1f3f4;
+}
+
+/* Label de ações na toolbar */
+.toolbar-integrada .label {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #5a6268;
+}
+
+/* [file name]: formularios.css */
+/* Estilos específicos para formulários de edição */
+
+/* Container principal do formulário */
+.formulario-container {
+    -fx-background-color: white;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 6, 0, 0, 2);
+    -fx-padding: 20px;
+    -fx-max-width: 800px;
+    -fx-alignment: top-center;
+}
+
+/* Header do formulário - AZUL ESCURO DO SISTEMA */
+.formulario-header {
+    -fx-background-color: #2c3e50; /* Cor do sistema */
+    -fx-background-radius: 8px 8px 0 0;
+    -fx-border-radius: 8px 8px 0 0;
+    -fx-padding: 20px;
+    -fx-alignment: center;
+}
+
+/* Título do formulário */
+.formulario-titulo {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+    -fx-alignment: center;
+}
+
+/* Toolbar de botões */
+.formulario-toolbar {
+    -fx-background-color: #f8f9fa;
+    -fx-border-color: #e0e0e0;
+    -fx-border-width: 1px 0;
+    -fx-padding: 15px;
+    -fx-spacing: 10px;
+    -fx-alignment: center;
+}
+
+/* Botões padrão do sistema */
+.btn-sistema {
+    -fx-background-color: transparent;
+    -fx-border-color: #2c3e50;
+    -fx-border-width: 1px;
+    -fx-border-radius: 4px;
+    -fx-font-size: 14px;
+    -fx-padding: 8px 12px;
+    -fx-cursor: hand;
+}
+
+.btn-sistema > .ikonli-font-icon {
+    -fx-icon-color: #2c3e50;
+}
+
+.btn-sistema:hover {
+    -fx-background-color: #2c3e50;
+    -fx-text-fill: #ecf0f1;
+}
+
+.btn-sistema:hover > .ikonli-font-icon {
+    -fx-icon-color: white;
+    -fx-text-fill: #ecf0f1;
+}
+
+.btn-sistema:pressed {
+    -fx-background-color: #3c5772;
+}
+
+.btn-sistema:pressed > .ikonli-font-icon {
+    -fx-icon-color: white;
+}
+
+/* Botão de perigo */
+.btn-perigo {
+    -fx-background-color: #fd0000;
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-padding: 10px 20px;
+    -fx-background-radius: 4px;
+    -fx-border-radius: 4px;
+    -fx-cursor: hand;
+    -fx-border-width: 0;
+}
+
+.btn-perigo:hover {
+    -fx-background-color: #d10b0b;
+    -fx-text-fill: white;
+    -fx-effect: dropshadow(three-pass-box, rgba(231,76,60,0.5), 6, 0, 0, 3);
+}
+
+.btn-perigo:pressed {
+    -fx-background-color: #c71100;
+    -fx-effect: dropshadow(three-pass-box, rgba(231,76,60,0.2), 2, 0, 0, 1);
+}
+
+.btn-perigo > .ikonli-font-icon {
+    -fx-icon-color: #ffffff;
+}
+
+
+/* Corpo do formulário */
+.formulario-body {
+    -fx-padding: 20px;
+    -fx-spacing: 15px;
+    -fx-alignment: top-center;
+}
+
+/* Grid do formulário */
+.form-grid {
+    -fx-hgap: 15px;
+    -fx-vgap: 15px;
+    -fx-alignment: top-center;
+}
+
+/* Linha do formulário */
+.form-row {
+    -fx-spacing: 10px;
+    -fx-alignment: center-left;
+}
+
+/* Label do formulário */
+.form-label {
+    -fx-font-size: 14px;
+    -fx-font-weight: 600;
+    -fx-text-fill: #2c3e50;
+    -fx-pref-width: 150px;
+    -fx-min-width: 150px;
+}
+
+/* Campo do formulário */
+.form-field {
+    -fx-pref-width: 300px;
+    -fx-min-width: 300px;
+}
+
+/* Área de texto */
+.text-area-container {
+    -fx-spacing: 5px;
+    -fx-alignment: top-left;
+}
+
+.text-area-field {
+    -fx-pref-width: 455px;
+    -fx-min-width: 455px;
+    -fx-pref-height: 100px;
+}
+
+/* Container de botões */
+.botoes-container {
+    -fx-spacing: 10px;
+    -fx-padding: 20px 0 0 0;
+    -fx-alignment: center;
+}
+

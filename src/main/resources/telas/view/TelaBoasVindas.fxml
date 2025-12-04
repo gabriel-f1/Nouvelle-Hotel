@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+
+<AnchorPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="crud_boasvindas.BoasVindasController"
+            style="-fx-background-color: #f8f9fa;"
+            stylesheets="@/css/main.css"
+            minWidth="1000" minHeight="630"
+            prefWidth="1000" prefHeight="630">
+    
+    <!-- Layout principal -->
+    <VBox spacing="20" AnchorPane.topAnchor="20" AnchorPane.bottomAnchor="20" 
+          AnchorPane.leftAnchor="20" AnchorPane.rightAnchor="20">
+        
+        <!-- Cabeçalho -->
+        <HBox spacing="15" alignment="CENTER_LEFT" VBox.vgrow="NEVER">
+            <ImageView fitWidth="60" fitHeight="60" preserveRatio="true">
+                <Image url="@/imagens/delta1.png" />
+            </ImageView>
+            <VBox>
+                <Label text="Bem-vindo ao Nouvelle Hotel" 
+                       style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+                <Label text="Sistema de Gestão Hoteleira" 
+                       style="-fx-font-size: 16px; -fx-text-fill: #7f8c8d;"/>
+            </VBox>
+        </HBox>
+
+        <!-- Cards de Informações -->
+        <HBox spacing="15" VBox.vgrow="NEVER">
+            <!-- Card Quartos -->
+            <VBox style="-fx-background-color: white; -fx-padding: 20; -fx-border-radius: 8; -fx-background-radius: 8; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 5, 0, 0, 2);"
+                  HBox.hgrow="ALWAYS">
+                <HBox alignment="CENTER_LEFT" spacing="10">
+                    <VBox>
+                        <Label text="Quartos Disponíveis" style="-fx-font-size: 14px; -fx-text-fill: #7f8c8d;"/>
+                        <Label fx:id="labelQuartosDisponiveis" style="-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: #27ae60;"/>
+                    </VBox>
+                </HBox>
+            </VBox>
+
+            <!-- Card Clientes -->
+            <VBox style="-fx-background-color: white; -fx-padding: 20; -fx-border-radius: 8; -fx-background-radius: 8; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 5, 0, 0, 2);"
+                  HBox.hgrow="ALWAYS">
+                <HBox alignment="CENTER_LEFT" spacing="10">
+                    <VBox>
+                        <Label text="Total de Clientes" style="-fx-font-size: 14px; -fx-text-fill: #7f8c8d;"/>
+                        <Label fx:id="labelTotalClientes" style="-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: #e74c3c;"/>
+                    </VBox>
+                </HBox>
+            </VBox>
+
+            <!-- Card Status -->
+            <VBox style="-fx-background-color: white; -fx-padding: 20; -fx-border-radius: 8; -fx-background-radius: 8; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 5, 0, 0, 2);"
+                  HBox.hgrow="ALWAYS">
+                <HBox alignment="CENTER_LEFT" spacing="10">
+                    <VBox>
+                        <Label text="Taxa de Ocupação" style="-fx-font-size: 14px; -fx-text-fill: #7f8c8d;"/>
+                        <Label fx:id="labelTaxaOcupacao" style="-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: #f39c12;"/>
+                    </VBox>
+                </HBox>
+                <Label text="Status do Sistema" style="-fx-font-size: 12px; -fx-text-fill: #7f8c8d; -fx-padding: 5 0 0 0;"/>
+            </VBox>
+        </HBox>
+
+        <!-- Ações Rápidas -->
+
+        <!-- Informações do Usuário -->
+        <VBox style="-fx-background-color: white; -fx-padding: 15; -fx-border-radius: 8; -fx-background-radius: 8; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 5, 0, 0, 2);"
+              VBox.vgrow="NEVER">
+            <Label text="Informações da Sua Conta" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+            <GridPane hgap="10" vgap="5" style="-fx-padding: 10 0 0 0;">
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="30" />
+                    <ColumnConstraints percentWidth="70" />
+                </columnConstraints>
+                
+                <Label text="Usuário:" GridPane.columnIndex="0" GridPane.rowIndex="0" style="-fx-font-weight: bold;"/>
+                <Label fx:id="labelUsuario" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                
+                <Label text="Cargo:" GridPane.columnIndex="0" GridPane.rowIndex="1" style="-fx-font-weight: bold;"/>
+                <Label fx:id="labelCargo" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                
+                <Label text="Permissões:" GridPane.columnIndex="0" GridPane.rowIndex="2" style="-fx-font-weight: bold;"/>
+                <Label fx:id="labelPermissoes" GridPane.columnIndex="1" GridPane.rowIndex="2" wrapText="true"/>
+            </GridPane>
+        </VBox>
+
+    </VBox>
+</AnchorPane>

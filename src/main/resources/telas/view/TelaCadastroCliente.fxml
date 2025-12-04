@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<AnchorPane xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="crud_cliente.ClientCreateController"
+            prefWidth="600" prefHeight="600"  stylesheets="@/css/main.css">
+    <VBox styleClass="form-container" layoutX="20" layoutY="20">
+        <children>
+            <Label text="Cadastro de Cliente" styleClass="form-title" />
+
+            <HBox styleClass="form-row">
+                <Label text="Nome:" styleClass="form-label-wide" />
+                <TextField fx:id="txtNome" promptText="Nome completo" styleClass="form-field" />
+            </HBox>
+
+            <HBox styleClass="form-row">
+                <Label text="CPF:" styleClass="form-label-wide" />
+                <TextField fx:id="txtCpf" promptText="000.000.000-00" styleClass="form-field" />
+            </HBox>
+
+            <HBox styleClass="form-row">
+                <Label text="RG:" styleClass="form-label-wide" />
+                <TextField fx:id="txtRg" promptText="RG" styleClass="form-field" />
+            </HBox>
+
+            <HBox styleClass="form-row">
+                <Label text="Data de Nascimento:" styleClass="form-label-wide" />
+                <DatePicker fx:id="dateDataNascimento" styleClass="form-field"/>
+            </HBox>
+
+            <HBox styleClass="form-row">
+                <Label text="Gênero:" styleClass="form-label-wide" />
+                <ComboBox fx:id="comboGenero" promptText="Selecione o gênero" prefWidth="150" styleClass="form-field"/>
+            </HBox>
+
+            <HBox styleClass="form-row">
+                <Label text="Email:" styleClass="form-label-wide" />
+                <TextField fx:id="txtEmail" promptText="email@exemplo.com" styleClass="form-field" />
+            </HBox>
+
+            <HBox styleClass="form-row">
+                <Label text="Telefone:" styleClass="form-label-wide" />
+                <TextField fx:id="txtTelefone" promptText="(00) 00000-0000" styleClass="form-field" />
+            </HBox>
+
+            <HBox styleClass="form-row">
+                <Label text="Endereço:" styleClass="form-label-wide" />
+                <TextField fx:id="txtEndereco" promptText="Endereço" styleClass="form-field" />
+            </HBox>
+
+            <HBox styleClass="form-row">
+                <Label text="Cidade:" styleClass="form-label-wide" />
+                <TextField fx:id="txtCidade" promptText="Cidade" styleClass="form-field" />
+            </HBox>
+
+            <HBox styleClass="form-row">
+                <Label text="Estado:" styleClass="form-label-wide" />
+                <ComboBox fx:id="comboEstado" promptText="UF" prefWidth="100" styleClass="form-field"/>
+            </HBox>
+
+            <HBox styleClass="form-row">
+                <Label text="CEP:" styleClass="form-label-wide" />
+                <TextField fx:id="txtCep" promptText="00000-000" styleClass="form-field" />
+            </HBox>
+
+            <VBox styleClass="form-textarea-container">
+                <Label text="Observações:" styleClass="form-label-wide" />
+                <TextArea fx:id="txtObservacoes" prefRowCount="4" styleClass="form-field" />
+            </VBox>
+
+            <HBox styleClass="form-button-container">
+                <Button text="Salvar" onAction="#salvarCliente" styleClass="button02"/>
+                <Button text="Limpar" onAction="#limparCampos" styleClass="button02"/>
+            </HBox>
+        </children>
+        <padding>
+            <Insets top="15" right="15" bottom="15" left="15" />
+        </padding>
+    </VBox>
+</AnchorPane>

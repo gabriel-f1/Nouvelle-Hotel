@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<BorderPane xmlns="http://javafx.com/javafx/8"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="crud_quarto.QuartoListController"
+            prefWidth="1024"
+            prefHeight="768"
+            stylesheets="@/css/main.css">
+
+    <!-- Topo: Título e barra de ferramentas -->
+    <top>
+        <VBox spacing="10" style="-fx-background-color: #f8f9fa; -fx-padding: 20;">
+            <Label text="Gerenciamento de Quartos" 
+                   styleClass="titulo-principal" 
+                   style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+            
+            <!-- Toolbar superior com botões e pesquisa -->
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <children>
+                    <!-- Botões com ícones -->
+                    <HBox spacing="5">
+                        <Button fx:id="btnNovoQuarto" onAction="#abrirCadastro" styleClass="icon-button">
+                            <graphic>
+                                <FontIcon iconLiteral="fas-plus"/>
+                            </graphic>
+                            <tooltip>
+                                <Tooltip text="Cadastrar Novo Quarto"/>
+                            </tooltip>
+                        </Button>
+                        
+                        <Button fx:id="btnEditarQuarto" onAction="#editarQuarto" styleClass="icon-button">
+                            <graphic>
+                                <FontIcon iconLiteral="fas-edit"/>
+                            </graphic>
+                            <tooltip>
+                                <Tooltip text="Editar Quarto Selecionado"/>
+                            </tooltip>
+                        </Button>
+                        
+                        <Button fx:id="btnExcluirQuarto" onAction="#excluirQuarto" styleClass="icon-button">
+                            <graphic>
+                                <FontIcon iconLiteral="fas-trash"/>
+                            </graphic>
+                            <tooltip>
+                                <Tooltip text="Excluir Quarto Selecionado"/>
+                            </tooltip>
+                        </Button>
+                        
+                        <Button onAction="#voltarParaBoasVindas" styleClass="icon-button">
+                            <graphic>
+                                <FontIcon iconLiteral="fas-arrow-left"/>
+                            </graphic>
+                            <tooltip>
+                                <Tooltip text="Voltar para Tela Inicial"/>
+                            </tooltip>
+                        </Button>
+                    </HBox>
+                    
+                    <!-- Espaçador -->
+                    <Region HBox.hgrow="ALWAYS"/>
+                    
+                    <!-- Barra de pesquisa -->
+                    <TextField fx:id="txtPesquisa" 
+                              promptText="Pesquisar por número ou tipo..."
+                              styleClass="search-field"
+                              onKeyReleased="#pesquisarQuartos"
+                              prefWidth="300"/>
+                </children>
+            </HBox>
+        </VBox>
+    </top>
+
+    <!-- Centro: Tabela centralizada e expandida -->
+    <center>
+        <VBox alignment="CENTER" VBox.vgrow="ALWAYS">
+            <TableView fx:id="tableQuartos" VBox.vgrow="ALWAYS" style="-fx-background-color: white;">
+                <columns>
+                    <TableColumn fx:id="colId" text="ID" prefWidth="60" resizable="false"/>
+                    <TableColumn fx:id="colNumero" text="Número" prefWidth="120"/>
+                    <TableColumn fx:id="colTipo" text="Tipo" prefWidth="150"/>
+                    <TableColumn fx:id="colStatus" text="Status" prefWidth="120"></TableColumn>
+                    <TableColumn fx:id="colDataEntrada" text="Entrada" prefWidth="120"/>
+                    <TableColumn fx:id="colDataSaida" text="Saída" prefWidth="120"/>
+                    <TableColumn fx:id="colCliente" text="Cliente" prefWidth="200"/>
+                    <TableColumn fx:id="colPrecoDiaria" text="Preço/Dia" prefWidth="120"/>
+                </columns>
+                <columnResizePolicy>
+                    <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                </columnResizePolicy>
+            </TableView>
+            
+            <!-- Rodapé com informações -->
+        </VBox>
+    </center>
+</BorderPane>

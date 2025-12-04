@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="crud_quarto.QuartoEditController"
+            prefWidth="800" prefHeight="500" 
+            stylesheets="@/css/main.css">
+    
+    <!-- TOPO - Cabeçalho com cor do sistema -->
+    <top>
+        <VBox styleClass="formulario-header">
+            <Label text="Edição de Quarto" styleClass="formulario-titulo" />
+        </VBox>
+    </top>
+    
+    <!-- CENTRO - Formulário -->
+    <center>
+        <VBox styleClass="formulario-container" spacing="20">
+            <!-- Toolbar de ações rápidas -->
+            <HBox styleClass="formulario-toolbar" spacing="10">
+                <Button onAction="#atualizarQuarto" styleClass="btn-sistema">
+                    <graphic>
+                        <FontIcon iconLiteral="fas-save"/>
+                    </graphic>
+                    Salvar Alterações
+                </Button>
+                <Button onAction="#limparCampos" styleClass="btn-sistema">
+                    <graphic>
+                        <FontIcon iconLiteral="fas-undo"/>
+                    </graphic>
+                    Restaurar Dados
+                </Button>
+                <Button onAction="#voltarParaLista" styleClass="btn-sistema">
+                    <graphic>
+                        <FontIcon iconLiteral="fas-arrow-left"/>
+                    </graphic>
+                    Voltar para Lista
+                </Button>
+            </HBox>
+            
+            <!-- Corpo do formulário -->
+            <VBox styleClass="formulario-body" spacing="20">
+                <!-- Primeira linha -->
+                <HBox styleClass="form-row" spacing="20">
+                    <VBox spacing="5">
+                        <Label text="Número do Quarto:" styleClass="form-label"/>
+                        <TextField fx:id="txtNumero" promptText="Ex: 101, 205" styleClass="form-field"/>
+                    </VBox>
+                    
+                    <VBox spacing="5">
+                        <Label text="Tipo de Quarto:" styleClass="form-label"/>
+                        <ComboBox fx:id="comboTipo" promptText="Selecione o tipo" styleClass="form-field"/>
+                    </VBox>
+                </HBox>
+                
+                <!-- Segunda linha -->
+                <HBox styleClass="form-row" spacing="20">
+                    <VBox spacing="5">
+                        <Label text="Status:" styleClass="form-label"/>
+                        <ComboBox fx:id="comboStatus" promptText="Selecione status" styleClass="form-field"/>
+                    </VBox>
+                    
+                    <VBox spacing="5">
+                        <Label text="Preço por Dia:" styleClass="form-label"/>
+                        <TextField fx:id="txtPrecoDiaria" promptText="R$ 0,00" styleClass="form-field"/>
+                    </VBox>
+                </HBox>
+                
+                <!-- Terceira linha -->
+                <HBox styleClass="form-row" spacing="20">
+                    <VBox spacing="5">
+                        <Label text="Data de Entrada:" styleClass="form-label"/>
+                        <DatePicker fx:id="dateEntrada" styleClass="form-field"/>
+                    </VBox>
+                    
+                    <VBox spacing="5">
+                        <Label text="Data de Saída:" styleClass="form-label"/>
+                        <DatePicker fx:id="dateSaida" styleClass="form-field"/>
+                    </VBox>
+                </HBox>
+                
+                <!-- Quarta linha - Cliente -->
+                <HBox styleClass="form-row" spacing="10">
+                    <VBox spacing="5" HBox.hgrow="ALWAYS">
+                        <Label text="Cliente:" styleClass="form-label"/>
+                        <ComboBox fx:id="comboCliente" promptText="Selecione cliente" styleClass="form-field"/>
+                    </VBox>
+                    
+                    <Button onAction="#removerClienteDoQuarto" styleClass="btn-perigo" 
+                            prefWidth="50" minWidth="50">
+                        <graphic>
+                            <FontIcon iconLiteral="fas-user-minus"/>
+                        </graphic>
+                        <tooltip>
+                            <Tooltip text="Remover cliente do quarto"/>
+                        </tooltip>
+                    </Button>
+                </HBox>
+                
+                <!-- Quinta linha - Observações -->
+                <VBox styleClass="text-area-container">
+                    <Label text="Observações:" styleClass="form-label"/>
+                    <TextArea fx:id="txtObservacoes" promptText="Observações sobre o quarto..." 
+                             styleClass="text-area-field" wrapText="true" prefRowCount="3"/>
+                </VBox>
+                
+                <!-- Botões de ação -->
+            </VBox>
+        </VBox>
+    </center>
+</BorderPane>
